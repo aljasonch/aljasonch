@@ -87,7 +87,7 @@ export default function Chat() {
         aria-haspopup="dialog"
         aria-controls="portfolio-chat"
       >
-        Ask about Jason <span aria-hidden="true">↗</span>
+        Ask about Jason
       </button>
       <dialog
         ref={dialog}
@@ -96,18 +96,14 @@ export default function Chat() {
         aria-labelledby="chat-title"
         aria-describedby="chat-description"
       >
-        <header className="chat-header">
-          <div>
-            <p className="chat-eyebrow">A LITTLE HELP</p>
-            <h2 id="chat-title">Ask about Jason.</h2>
-          </div>
+        <header className="backdrop chat-header">
+          <h2 id="chat-title">Ask about Jason.</h2>
           <button
             type="button"
-            className="chat-close"
-            aria-label="Close assistant"
+            className="text-button"
             onClick={() => dialog.current?.close()}
           >
-            ×
+            Close<span className="sr-only"> assistant</span>
           </button>
         </header>
         <p id="chat-description" className="chat-description">
@@ -125,10 +121,10 @@ export default function Chat() {
         >
           {messages.map((message, index) => (
             <div
-              className={`chat-message chat-message-${message.role}`}
+              className={`chat-message chat-${message.role}`}
               key={index}
             >
-              <span className="chat-speaker">
+              <span className="sr-only">
                 {message.role === "user" ? "You" : "Assistant"}
               </span>
               {message.role === "user" ? (
@@ -221,14 +217,14 @@ export default function Chat() {
             required
           />
           <p className="chat-keyboard-hint">
-            Enter to send · Ctrl + Enter for a new line
+            Enter to send, Ctrl + Enter for a new line
           </p>
           <button
-            className="chat-send"
+            className="button"
             type="submit"
             disabled={busy || !input.trim()}
           >
-            {busy ? "Waiting for answer…" : "Send question ↗"}
+            {busy ? "Waiting for answer…" : "Send question"}
           </button>
         </form>
       </dialog>

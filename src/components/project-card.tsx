@@ -1,78 +1,63 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Project } from "@/lib/content";
 
-export default function ProjectCard({
-  project,
-  index = 0,
-}: {
-  project: Project;
-  index?: number;
-}) {
-  const visual = (
-    <div className={`project-stage ${project.tone}`}>
-      {project.image ? (
-        <div className="project-browser">
-          <div className="browser-bar" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <span>{project.title.toLowerCase()}</span>
-          </div>
-          <Image
-            src={project.image}
-            alt={`${project.title} website preview`}
-            width={project.slug === "mentoring" ? 1920 : 2732}
-            height={project.slug === "mentoring" ? 1080 : 1536}
-            sizes="(max-width: 760px) 90vw, 60vw"
-          />
-        </div>
-      ) : (
-        <div className="project-wordmark" aria-hidden="true">
-          <span>{project.category}</span>
-          <strong>{project.title}</strong>
-          <small>{project.tech.join(" / ")}</small>
-        </div>
-      )}
-      <span className="stage-corner" aria-hidden="true">
-        ↗
-      </span>
+export default function ProjectCard({ project }: { project: Project }) {
+  const visual = project.image ? (
+    <div className="project-mount">
+      <Image
+        src={project.image}
+        alt={`${project.title} website preview`}
+        width={project.slug === "mentoring" ? 1920 : 2732}
+        height={project.slug === "mentoring" ? 1080 : 1536}
+        sizes="(max-width: 759px) 90vw, 60vw"
+      />
     </div>
+  ) : (
+    <p className="project-words">{project.description}</p>
   );
   return (
-    <article className={`project-row ${index % 2 ? "reverse" : ""}`}>
+    <article
+      className="project"
+      style={{ "--name": `project-${project.slug}` } as CSSProperties}
+    >
       {project.url ? (
+        // Same destination as the text link below, so keep one tab stop.
         <a
-          className="project-visual"
           href={project.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Visit ${project.title} (opens in a new tab)`}
+          tabIndex={-1}
+          aria-hidden="true"
         >
           {visual}
         </a>
       ) : (
-        <div className="project-visual">{visual}</div>
+        visual
       )}
       <div className="project-copy">
-        <p className="eyebrow">
-          {project.category} <span className="slash">/</span> {project.year}
-        </p>
         <h3>{project.title}</h3>
-        <p className="project-deck">{project.description}</p>
+        {project.image && (
+          <p className="project-deck">{project.description}</p>
+        )}
         <p className="muted">{project.detail}</p>
-        <ul className="tech-list" aria-label="Technologies">
-          {project.tech.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
+        <div className="facts">
+          <p>
+            {project.category}, {project.year}
+          </p>
+          <ul className="inline-list" aria-label="Technologies">
+            {project.tech.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+        </div>
         {project.url && (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-          >
-            Visit website <span aria-hidden="true">↗</span>
+          <a href={project.url} target="_blank" rel="noreferrer">
+            Visit website
+            <span className="sr-only">
+              {" "}
+              for {project.title} (opens in a new tab)
+            </span>
           </a>
         )}
       </div>

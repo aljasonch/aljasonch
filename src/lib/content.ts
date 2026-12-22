@@ -21,7 +21,6 @@ export type Project = {
   tech: string[];
   image?: string;
   url?: string;
-  tone: string;
   detail: string;
 };
 
@@ -37,7 +36,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Firebase"],
     image: "/images/chainew.webp",
     url: "https://chainew.vercel.app",
-    tone: "blue",
   },
   {
     title: "Tjahyadi Consulting",
@@ -50,7 +48,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Multilingual"],
     image: "/images/tjahyadi.webp",
     url: "https://tjahyadi-consulting.vercel.app",
-    tone: "olive",
   },
   {
     title: "KKI Santo Agustinus",
@@ -63,7 +60,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Firebase", "Cloudinary"],
     image: "/images/kki.webp",
     url: "https://kkisantoagustinus.vercel.app",
-    tone: "sand",
   },
   {
     title: "KeGia Art",
@@ -74,7 +70,6 @@ export const projects: Project[] = [
     detail:
       "A bilingual Indonesian and English website for a handmade jewelry brand. Features a category-based product catalog, cultural storytelling, and a downloadable wholesale catalog for export inquiries.",
     tech: ["Next.js", "Cloudinary"],
-    tone: "sand",
   },
   {
     title: "Mentoring UMN 2024",
@@ -87,7 +82,6 @@ export const projects: Project[] = [
     tech: ["React", "Firebase", "Tailwind CSS"],
     image: "/images/mentoring2024.webp",
     url: "https://mentoring2024.vercel.app",
-    tone: "blue",
   },
   {
     title: "WeShare",
@@ -98,7 +92,6 @@ export const projects: Project[] = [
     detail:
       "Built a full-stack healthcare access and donation prototype at Garuda Hacks 5.0. Collaborated with a four-member team to deliver within 48 hours, integrating Midtrans for donations.",
     tech: ["Next.js", "Midtrans"],
-    tone: "olive",
   },
   {
     title: "Bilbil",
@@ -111,7 +104,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "Local storage"],
     image: "/images/bilbil.webp",
     url: "https://bilbilapp.vercel.app",
-    tone: "blue",
   },
 ];
 

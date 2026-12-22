@@ -7,6 +7,17 @@ import { formatPostDate, type Post } from "../lib/posts";
 import { Markdown } from "./markdown";
 import "./journal.css";
 
+function Tags({ values }: { values: string[] }) {
+  if (!values.length) return null;
+  return (
+    <ul className="inline-list facts" aria-label="Topics">
+      {values.map((value) => (
+        <li key={value}>{value}</li>
+      ))}
+    </ul>
+  );
+}
+
 export function Journal({ slug }: { slug?: string }) {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,7 +69,7 @@ export function Journal({ slug }: { slug?: string }) {
     const post = posts.find((item) => item.slug === slug);
     if (!post)
       return (
-        <div className="section">
+        <div className="empty-state">
           <h1>Article not found.</h1>
           <p className="muted">
             This article may have moved or is no longer available.
@@ -71,17 +82,13 @@ export function Journal({ slug }: { slug?: string }) {
     return (
       <article className="journal-article">
         <Link className="journal-back" href="/blog">
-          ← Back to journal
+          Back to journal
         </Link>
-        <p className="eyebrow">
-          <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-        </p>
         <h1>{post.title}</h1>
-        {post.excerpt && <p className="journal-lede">{post.excerpt}</p>}
-        <div className="journal-tags">
-          {post.tags.map((value) => (
-            <span key={value}>{value}</span>
-          ))}
+        {post.excerpt && <p className="lede">{post.excerpt}</p>}
+        <div className="facts">
+          <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+          <Tags values={post.tags} />
         </div>
         <Markdown>{post.content}</Markdown>
       </article>
@@ -130,27 +137,19 @@ export function Journal({ slug }: { slug?: string }) {
           : `${filtered.length} article${filtered.length === 1 ? "" : "s"}`}
       </p>
       <div className="journal-list">
-        {filtered.map((post, index) => (
-          <article className="journal-card" key={post.id}>
-            <span className="journal-index" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <p className="eyebrow">
-                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-              </p>
-              <h2>
-                <Link href={`/blog/${encodeURIComponent(post.slug)}`}>
-                  {post.title}
-                  <span aria-hidden="true"> ↗</span>
-                </Link>
-              </h2>
+        {filtered.map((post) => (
+          <article className="entry" key={post.id}>
+            <h2>
+              <Link href={`/blog/${encodeURIComponent(post.slug)}`}>
+                {post.title}
+              </Link>
+            </h2>
+            <p className="facts">
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            </p>
+            <div className="journal-summary">
               <p className="muted">{post.excerpt}</p>
-              <div className="journal-tags">
-                {post.tags.map((value) => (
-                  <span key={value}>{value}</span>
-                ))}
-              </div>
+              <Tags values={post.tags} />
             </div>
           </article>
         ))}

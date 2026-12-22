@@ -11,11 +11,12 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import remarkGfm from "remark-gfm";
-import type { Root, RootContent } from "mdast";
 
 const REFUSAL =
   "I can help with Jason's background, skills, projects, and experience. For other questions, please use the Contact page.";
 const markdown = unified().use(remarkParse).use(remarkGfm).use(remarkStringify);
+type Root = ReturnType<typeof markdown.parse>;
+type RootContent = Root["children"][number];
 export function sanitizeReply(text: string) {
   // Parse Markdown instead of applying a domain regex to prose/email addresses.
   const normalized = text

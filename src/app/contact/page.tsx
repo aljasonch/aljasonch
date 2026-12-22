@@ -1,42 +1,53 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/content";
+
 export const metadata: Metadata = { title: "Get in touch" };
+
 export default function Contact() {
   return (
-    <div className="container contact-page">
-      <header className="page-heading">
-        <p className="eyebrow">Good things start with a conversation</p>
-        <h1>
-          What do you
-          <br />
-          have in <span>mind?</span>
-        </h1>
-        <p>
-          A product to build, a workflow to improve, or just something
-          interesting to talk about. I’d like to hear it.
-        </p>
-      </header>
-      <a className="contact-email" href={`mailto:${profile.email}`}>
-        {profile.email}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <div className="contact-details">
-        <div>
-          <p className="eyebrow">Find me elsewhere</p>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn ↗
-          </a>
-          <a href={profile.instagram} target="_blank" rel="noreferrer">
-            Instagram ↗
-          </a>
-        </div>
-        <div>
-          <p className="eyebrow">Based in</p>
-          <p>Tangerang, Indonesia</p>
-          <p className="muted">Western Indonesia Time · UTC+7</p>
+    <div className="backdrop">
+      <div className="wrap contact">
+        <header>
+          <h1>
+            What do you
+            <br />
+            have in mind?
+          </h1>
+          <p className="lede">
+            Good things start with a conversation. A product to build, a
+            workflow to improve, or just something interesting to talk about.
+            I’d like to hear it.
+          </p>
+        </header>
+        <a className="contact-email" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
+        <div className="contact-details">
+          <div>
+            <h2>Find me elsewhere</h2>
+            <ul>
+              <li>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={profile.instagram} target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Based in</h2>
+            <p>{profile.location}</p>
+            <p>Western Indonesia Time, UTC+7</p>
+          </div>
         </div>
       </div>
     </div>

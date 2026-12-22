@@ -8,110 +8,104 @@ import {
   profile,
   skills,
 } from "@/lib/content";
+import Entries from "@/components/entries";
+
 export const metadata: Metadata = {
   title: "About & CV",
   description:
     "Experience, education, and skills of Alfonsus Jason Christian, Software Engineer.",
 };
 
+const fromJob = (job: (typeof community)[number]) => ({
+  title: job.role,
+  org: job.company,
+  dates: job.dates,
+  detail: job.description,
+});
+
+const sections = [
+  { heading: "Experience", items: experience.map(fromJob) },
+  { heading: "Community", items: community.map(fromJob) },
+  {
+    heading: "Education",
+    items: education.map((item) => ({
+      title: item.school,
+      org: item.qualification,
+      dates: item.dates,
+      detail: item.detail,
+    })),
+  },
+  {
+    heading: "Certifications",
+    items: certifications.map((item) => ({
+      title: item.title,
+      org: item.issuer,
+      dates: item.dates,
+      detail: item.detail,
+    })),
+  },
+];
+
+const toolkit = [
+  { label: "Languages", values: skills.languages },
+  { label: "Frameworks", values: skills.frameworks },
+  { label: "Tools & platforms", values: skills.tools },
+  { label: "Communication", values: skills.spoken },
+  { label: "How I work", values: skills.interpersonal },
+];
+
 export default function CV() {
   return (
-    <div className="container">
-      <header className="page-heading about-heading">
-        <div>
-          <p className="eyebrow">The person behind the work</p>
-          <h1>
-            Hi, I’m <span>Jason.</span>
-          </h1>
-          <p>{profile.bio}</p>
-          <a className="button" href={profile.cv} download>
-            Download my CV <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <div className="portrait">
-          <Image
-            src="/images/aljasonch.png"
-            alt="Alfonsus Jason Christian"
-            width={1024}
-            height={1365}
-            sizes="(max-width: 760px) 75vw, 30vw"
-          />
-          <span>{profile.location}</span>
+    <>
+      <header className="backdrop page-head">
+        <div className="wrap about-head">
+          <div className="about-intro">
+            <h1>Hi, I’m Jason.</h1>
+            <p className="lede">{profile.bio}</p>
+            <div className="actions">
+              <a className="button" href={profile.cv} download>
+                Download my CV
+              </a>
+              <span>{profile.location}</span>
+            </div>
+          </div>
+          <div className="print-sheet">
+            {[0, 1, 2, 3, 4].map((print) => (
+              <Image
+                key={print}
+                src="/images/jason-cutout.webp"
+                alt={print === 0 ? profile.name : ""}
+                width={1024}
+                height={1365}
+                sizes={print === 0 ? "320px" : "160px"}
+              />
+            ))}
+          </div>
         </div>
       </header>
-      <section className="resume-section">
-        <h2>Experience</h2>
-        <div>
-          {experience.map((job) => (
-            <article className="resume-entry" key={job.company}>
-              <span className="entry-date">{job.dates}</span>
-              <h3>{job.role}</h3>
-              <p className="entry-org">{job.company}</p>
-              <p className="muted">{job.description}</p>
-            </article>
+      <div className="wrap page-body split cv">
+        <div className="cv-main">
+          {sections.map(({ heading, items }) => (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              <Entries items={items} />
+            </section>
           ))}
         </div>
-      </section>
-      <section className="resume-section">
-        <h2>Community</h2>
-        <div>
-          {community.map((job) => (
-            <article className="resume-entry" key={job.company}>
-              <span className="entry-date">{job.dates}</span>
-              <h3>{job.role}</h3>
-              <p className="entry-org">{job.company}</p>
-              <p className="muted">{job.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="resume-section">
-        <h2>Education</h2>
-        <div>
-          {education.map((item) => (
-            <article className="resume-entry" key={item.school}>
-              <span className="entry-date">{item.dates}</span>
-              <h3>{item.school}</h3>
-              <p className="entry-org">{item.qualification}</p>
-              <p className="muted">{item.detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="resume-section">
-        <h2>Certifications</h2>
-        <div>
-          {certifications.map((item) => (
-            <article className="resume-entry" key={item.title}>
-              <span className="entry-date">{item.dates}</span>
-              <h3>{item.title}</h3>
-              <p className="entry-org">{item.issuer}</p>
-              <p className="accent">{item.detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="resume-section">
-        <h2>My toolkit</h2>
-        <div className="skills-grid">
-          {[
-            ["Languages", skills.languages],
-            ["Frameworks", skills.frameworks],
-            ["Tools & platforms", skills.tools],
-            ["Communication", skills.spoken],
-            ["How I work", skills.interpersonal],
-          ].map(([label, values]) => (
-            <div key={label as string}>
+        <section className="toolkit">
+          <h2>My toolkit</h2>
+          {toolkit.map(({ label, values }) => (
+            <div key={label}>
               <h3>{label}</h3>
-              <ul className="tech-list">
-                {(values as string[]).map((value) => (
+              <ul className="inline-list muted">
+                {values.map((value) => (
                   <li key={value}>{value}</li>
                 ))}
               </ul>
             </div>
           ))}
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

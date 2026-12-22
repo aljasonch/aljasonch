@@ -8,14 +8,15 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <div className="container">
-      <header className="page-heading">
-        <p className="eyebrow">Behind the journal</p>
-        <h1>
-          Writing <span>room.</span>
-        </h1>
+    <>
+      <header className="backdrop page-head">
+        <div className="wrap">
+          <h1>Writing room.</h1>
+        </div>
       </header>
-      <Admin />
-    </div>
+      <div className="wrap page-body">
+        <Admin />
+      </div>
+    </>
   );
 }

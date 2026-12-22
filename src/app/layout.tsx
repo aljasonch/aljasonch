@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/manrope";
+import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Chat from "@/components/chat";
 import { profile } from "@/lib/content";
+
+// Flex is the Google Sans cut with a width axis, which .tight and .wide rely on.
+const googleSans = Google_Sans_Flex({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  fallback: ["system-ui", "sans-serif"],
+  // Next has no metrics for this family, so it cannot size-match a fallback.
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.website),
@@ -26,13 +36,14 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico", apple: "/aljasonch.png" },
 };
 
-const themeScript = `try{var s=localStorage.getItem("theme");var d=s==="light"||s==="dark"?s:window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=d}catch(e){}`;
+// Without a saved choice, CSS color-scheme follows the system on its own.
+const themeScript = `try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}catch(e){}`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={googleSans.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
