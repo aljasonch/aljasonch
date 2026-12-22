@@ -7,7 +7,7 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   return (
-    <div className="container section">
+    <div className="wrap page-body">
       <Journal slug={slug} />
     </div>
   );

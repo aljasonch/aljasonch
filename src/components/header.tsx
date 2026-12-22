@@ -1,374 +1,192 @@
 "use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile, projects } from "@/lib/content";
-import LiveClock from "./live-clock";
+import { profile } from "@/lib/content";
+import { withTransition } from "@/lib/transition";
 
-const dockLinks = [
-  { href: "/", code: "00", label: "Home" },
-  { href: "/portfolio", code: "01", label: "Work" },
-  { href: "/cv", code: "02", label: "About" },
-  { href: "/blog", code: "03", label: "Journal" },
-  { href: "/contact", code: "04", label: "Contact" },
+const links = [
+  { href: "/portfolio", label: "Work" },
+  { href: "/cv", label: "About" },
+  { href: "/blog", label: "Journal" },
+  { href: "/contact", label: "Contact" },
+];
+const pages = [{ href: "/", label: "Home" }, ...links];
+const actions = [
+  { href: profile.cv, label: "Download CV", download: true },
+  { href: `mailto:${profile.email}`, label: "Email Jason" },
+  { href: profile.github, label: "GitHub" },
 ];
 
-type PaletteItem = {
-  label: string;
-  meta: string;
-  href?: string;
-  external?: boolean;
-  download?: boolean;
-  action?: () => void;
-};
+function toggleTheme() {
+  const root = document.documentElement;
+  const current =
+    root.dataset.theme ??
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+  const next = current === "dark" ? "light" : "dark";
+  withTransition("theme", () => {
+    root.dataset.theme = next;
+  });
+  try {
+    localStorage.setItem("theme", next);
+  } catch {}
+}
 
 export default function Header() {
   const path = usePathname();
-  const router = useRouter();
   const [query, setQuery] = useState("");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [copied, setCopied] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
-  const palette = useRef<HTMLDialogElement>(null);
+  const finder = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
 
-  function applyTheme(next: "dark" | "light", persist = true) {
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    if (persist) {
-      try {
-        localStorage.setItem("theme", next);
-      } catch {}
-    }
-  }
-
-  function toggleTheme() {
-    applyTheme(theme === "dark" ? "light" : "dark", true);
-  }
-
-  function openPalette() {
+  function openFinder() {
     setQuery("");
-    setCopied(false);
-    palette.current?.showModal();
-    requestAnimationFrame(() => search.current?.focus());
+    finder.current?.showModal();
+    // On touch screens this would raise the keyboard over the menu.
+    if (window.matchMedia("(pointer: fine)").matches) search.current?.focus();
   }
-
-  function closePalette() {
-    palette.current?.close();
-  }
-
-  function openAssistant() {
-    closePalette();
-    window.dispatchEvent(new CustomEvent("open-portfolio-chat"));
-  }
-
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme;
-    if (current === "light" || current === "dark") {
-      setTheme(current);
-    } else {
-      applyTheme("dark", false);
-    }
-  }, []);
+  const closeFinder = () => finder.current?.close();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        if (palette.current?.open) closePalette();
-        else openPalette();
+        if (finder.current?.open) finder.current.close();
+        else openFinder();
       }
     };
-    const onScroll = () => {
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight || 1;
-      setScrollPct(Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))));
-    };
-    onScroll();
     window.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const themeActionLabel =
-    theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-
-  const pages: PaletteItem[] = dockLinks.map((item) => ({
-    href: item.href,
-    label: item.label,
-    meta: item.code,
-  }));
-
-  const caseStudies: PaletteItem[] = projects.map((project, index) => ({
-    href: `/portfolio/${project.slug}`,
-    label: project.title,
-    meta: `${String(index + 1).padStart(2, "0")} · ${project.category}`,
-  }));
-
-  const actions: PaletteItem[] = [
-    {
-      label: "Ask AI assistant about Jason",
-      meta: "AI",
-      action: openAssistant,
-    },
-    {
-      label: copied ? "Email copied to clipboard" : `Copy ${profile.email}`,
-      meta: "Copy",
-      action: async () => {
-        try {
-          await navigator.clipboard.writeText(profile.email);
-          setCopied(true);
-          setTimeout(() => closePalette(), 500);
-        } catch {
-          window.location.href = `mailto:${profile.email}`;
-        }
-      },
-    },
-    {
-      href: profile.cv,
-      label: "Download CV (PDF)",
-      meta: "PDF",
-      download: true,
-    },
-    {
-      label: themeActionLabel,
-      meta: theme === "dark" ? "Light" : "Dark",
-      action: () => {
-        toggleTheme();
-        closePalette();
-      },
-    },
-    {
-      href: profile.github,
-      label: "GitHub profile",
-      meta: "External",
-      external: true,
-    },
-    {
-      href: profile.linkedin,
-      label: "LinkedIn profile",
-      meta: "External",
-      external: true,
-    },
-  ];
-
-  const term = query.trim().toLowerCase();
-  const filterItems = (items: PaletteItem[]) =>
-    !term
-      ? items
-      : items.filter((item) =>
-          `${item.label} ${item.meta}`.toLowerCase().includes(term),
-        );
-
-  const matchingPages = filterItems(pages);
-  const matchingProjects = filterItems(caseStudies);
-  const matchingActions = filterItems(actions);
-  const totalMatches =
-    matchingPages.length + matchingProjects.length + matchingActions.length;
-
-  function handleNavigate(item: PaletteItem) {
-    if (item.action) {
-      item.action();
-      return;
-    }
-    if (!item.href) return;
-    closePalette();
-    if (item.external) {
-      window.open(item.href, "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (item.download) {
-      window.location.href = item.href;
-      return;
-    }
-    router.push(item.href);
-  }
+  const matches = (label: string) =>
+    label.toLowerCase().includes(query.trim().toLowerCase());
+  const foundPages = pages.filter((item) => matches(item.label));
+  const foundActions = actions.filter((item) => matches(item.label));
+  const foundTheme = matches("Switch to dark light theme");
 
   return (
-    <>
-      <header className="studio-topbar">
-        <div className="studio-topbar-inner container">
-          <Link href="/" className="brand-link" aria-label="Jason Christian, home">
-            <span className="brand-mark">
-              <Image
-                src="/aljasonch.png"
-                alt="AJ monogram"
-                width={32}
-                height={32}
-                priority
-              />
-            </span>
-            <span className="brand-meta">
-              <strong>JASON CHRISTIAN</strong>
-              <span className="mono">
-                TANGERANG · <LiveClock />
-              </span>
-            </span>
-          </Link>
-
-          <div className="topbar-utils">
-            <span className="topbar-scroll mono" aria-hidden="true">
-              {String(scrollPct).padStart(3, "0")}%
-            </span>
-            <button
-              type="button"
-              className="util-btn mono"
-              aria-label={themeActionLabel}
-              title={themeActionLabel}
-              onClick={toggleTheme}
-            >
-              <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-              <span className="util-label">
-                {theme === "dark" ? "LIGHT" : "DARK"}
-              </span>
-            </button>
-            <button
-              type="button"
-              className="util-btn mono"
-              aria-label="Open command console"
-              onClick={openPalette}
-            >
-              ⌘K
-            </button>
-            <a className="util-cv mono" href={profile.cv} download>
-              CV ↓
-            </a>
-          </div>
-        </div>
-        <div className="topbar-rail" aria-hidden="true">
-          <div
-            className="topbar-rail-fill"
-            style={{ transform: `scaleX(${scrollPct / 100})` }}
-          />
-        </div>
-      </header>
-
-      <nav className="studio-dock" aria-label="Primary studio dock">
-        {dockLinks.map((link) => {
-          const active =
-            link.href === "/" ? path === "/" : path.startsWith(link.href);
-          return (
+    <header className="backdrop">
+      <div className="wrap site-header">
+        <Link href="/" className="brand">
+          <Image src="/aljasonch.png" alt="" width={44} height={44} priority />
+          <span>
+            Jason Christian<span className="sr-only">, home</span>
+          </span>
+        </Link>
+        <nav className="main-nav" aria-label="Main navigation">
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`dock-item ${active ? "is-active" : ""}`}
-              aria-current={active ? "page" : undefined}
+              aria-current={path.startsWith(link.href) ? "page" : undefined}
             >
-              <span className="dock-code mono">{link.code}</span>
-              <span>{link.label}</span>
+              {link.label}
             </Link>
-          );
-        })}
-        <button
-          type="button"
-          className="dock-item dock-ai"
-          onClick={openAssistant}
-          aria-haspopup="dialog"
-          aria-controls="portfolio-chat"
-        >
-          <span className="dock-code mono">✦</span>
-          <span>Ask AI</span>
-        </button>
-      </nav>
-
+          ))}
+        </nav>
+        <div className="header-actions">
+          <a className="header-cv" href={profile.cv} download>
+            Download CV
+          </a>
+          {/* CSS shows whichever half applies, so the server never guesses the theme. */}
+          <button
+            type="button"
+            className="theme-toggle"
+            title="Switch theme"
+            onClick={toggleTheme}
+          >
+            <span className="to-dark">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
+              </svg>
+              <span className="sr-only">Switch to dark theme</span>
+            </span>
+            <span className="to-light">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+              </svg>
+              <span className="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="finder-open"
+            aria-haspopup="dialog"
+            onClick={openFinder}
+          >
+            <span className="finder-open-wide">
+              Search <kbd>Ctrl K</kbd>
+            </span>
+            <span className="finder-open-narrow">Menu</span>
+          </button>
+        </div>
+      </div>
       <dialog
-        className="command-dialog"
-        ref={palette}
-        aria-labelledby="command-title"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) closePalette();
+        className="finder"
+        ref={finder}
+        aria-labelledby="finder-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeFinder();
         }}
       >
-        <div className="command-inner">
-          <div className="dialog-heading">
-            <h2 id="command-title">Command Console</h2>
-            <button
-              type="button"
-              className="dialog-close"
-              aria-label="Close palette"
-              onClick={closePalette}
-            >
-              ×
+        <div className="finder-inner">
+          <div className="finder-heading">
+            <h2 id="finder-title">Where to?</h2>
+            <button type="button" className="text-button" onClick={closeFinder}>
+              Close
             </button>
           </div>
           <label>
-            <span className="sr-only">Search pages, projects, and actions</span>
+            <span className="sr-only">Search pages and actions</span>
             <input
               ref={search}
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Jump to a project, page, or command…"
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search pages and actions…"
             />
           </label>
-          <div className="command-results">
-            {matchingPages.length > 0 && (
-              <>
-                <p className="command-group-label">Routes</p>
-                {matchingPages.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className="command-item"
-                    onClick={() => handleNavigate(item)}
-                  >
-                    <span>{item.label}</span>
-                    <small>{item.meta}</small>
-                  </button>
-                ))}
-              </>
+          <div className="finder-results">
+            {foundPages.map((item) => (
+              <Link key={item.href} href={item.href} onClick={closeFinder}>
+                {item.label}
+              </Link>
+            ))}
+            {foundActions.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                download={item.download}
+                onClick={closeFinder}
+              >
+                {item.label}
+              </a>
+            ))}
+            {foundTheme && (
+              <button
+                type="button"
+                onClick={() => {
+                  toggleTheme();
+                  closeFinder();
+                }}
+              >
+                <span className="to-dark">Switch to dark theme</span>
+                <span className="to-light">Switch to light theme</span>
+              </button>
             )}
-
-            {matchingProjects.length > 0 && (
-              <>
-                <p className="command-group-label">Case Studies</p>
-                {matchingProjects.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className="command-item"
-                    onClick={() => handleNavigate(item)}
-                  >
-                    <span>{item.label}</span>
-                    <small>{item.meta}</small>
-                  </button>
-                ))}
-              </>
-            )}
-
-            {matchingActions.length > 0 && (
-              <>
-                <p className="command-group-label">Actions</p>
-                {matchingActions.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className="command-item"
-                    onClick={() => handleNavigate(item)}
-                  >
-                    <span>{item.label}</span>
-                    <small>{item.meta}</small>
-                  </button>
-                ))}
-              </>
-            )}
-
-            {totalMatches === 0 && (
-              <p className="muted" style={{ marginTop: "14px" }}>
-                No matching destinations. Try “Chainew”, “CV”, or “assistant”.
-              </p>
+            {!foundPages.length && !foundActions.length && !foundTheme && (
+              <p className="muted">No matching pages. Try “work” or “CV”.</p>
             )}
           </div>
-          <p className="command-hint">
-            TAB TO MOVE · ENTER TO SELECT · ESC TO CLOSE
+          <p className="finder-hint">
+            Tab to move, Enter to open, Esc to close
           </p>
         </div>
       </dialog>
-    </>
+    </header>
   );
 }

@@ -1,21 +1,25 @@
 "use client";
-
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { projects } from "@/lib/content";
 import { filterProjects } from "@/lib/projects";
+import { withTransition } from "@/lib/transition";
 import ProjectCard from "./project-card";
+
+const categories = ["All", ...new Set(projects.map((item) => item.category))];
 
 export default function ProjectList() {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
-  const categories = ["All", ...new Set(projects.map((p) => p.category))];
   const filtered = filterProjects(projects, category, query);
-
-  const countFor = (name: string) =>
-    name === "All"
-      ? projects.length
-      : projects.filter((project) => project.category === name).length;
-
+  function show(nextCategory: string, nextQuery = query) {
+    withTransition("filter", () =>
+      flushSync(() => {
+        setCategory(nextCategory);
+        setQuery(nextQuery);
+      }),
+    );
+  }
   return (
     <>
       <div className="filter-bar">
@@ -25,59 +29,38 @@ export default function ProjectList() {
               key={name}
               type="button"
               aria-pressed={category === name}
-              onClick={() => setCategory(name)}
+              onClick={() => show(name)}
             >
-              {name} · {countFor(name)}
+              {name}
             </button>
           ))}
         </div>
-        <label className="search-field">
+        <label>
           <span className="sr-only">Search projects</span>
           <input
             type="search"
-            placeholder="Filter by title or stack…"
+            placeholder="Search work…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(event) => setQuery(event.target.value)}
           />
-          <span className="search-icon" aria-hidden="true">
-            ⌕
-          </span>
         </label>
       </div>
-
       <p className="sr-only" role="status">
-        {filtered.length} project{filtered.length === 1 ? "" : "s"} found
+        {filtered.length} {filtered.length === 1 ? "project" : "projects"} found
       </p>
-
-      {filtered.length > 0 ? (
-        <div className="portfolio-grid">
-          {filtered.map((project) => {
-            const originalIndex = projects.findIndex(
-              (item) => item.slug === project.slug,
-            );
-            return (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={originalIndex >= 0 ? originalIndex : 0}
-              />
-            );
-          })}
-        </div>
-      ) : (
+      <div className="project-grid">
+        {filtered.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
+      {!filtered.length && (
         <div className="empty-state">
           <h2>No matching projects.</h2>
-          <p className="muted">
-            Try a different keyword or reset the category filter to view all{" "}
-            {projects.length} works.
-          </p>
+          <p>Try another search or view all work.</p>
           <button
             type="button"
             className="button secondary"
-            onClick={() => {
-              setCategory("All");
-              setQuery("");
-            }}
+            onClick={() => show("All", "")}
           >
             Clear filters
           </button>

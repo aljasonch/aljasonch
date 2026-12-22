@@ -3,7 +3,6 @@ export const profile = {
   shortName: "Jason",
   role: "Software Engineer",
   location: "Tangerang, Indonesia",
-  timezone: "Asia/Jakarta",
   email: "aljasonch@gmail.com",
   github: "https://github.com/aljasonch",
   linkedin: "https://www.linkedin.com/in/aljasonch/",
@@ -14,7 +13,6 @@ export const profile = {
 };
 
 export type Capability = {
-  index: string;
   title: string;
   summary: string;
   stack: string[];
@@ -22,22 +20,19 @@ export type Capability = {
 
 export const capabilities: Capability[] = [
   {
-    index: "01",
-    title: "Full-Stack Products",
+    title: "Full-stack products",
     summary:
       "End-to-end web applications built for real audiences—from digital newsrooms and multilingual consultancy sites to community platforms serving thousands of users.",
     stack: ["Next.js", "React", "TypeScript", "Firebase"],
   },
   {
-    index: "02",
-    title: "Business & ERP Systems",
+    title: "Business and ERP systems",
     summary:
       "Reliable internal systems that keep operations moving: online test proctoring with real-time monitoring, Odoo ERP customization, and PostgreSQL query optimization.",
     stack: ["Python", "Odoo", "PostgreSQL", "Azure DevOps"],
   },
   {
-    index: "03",
-    title: "AI & Workflow Automation",
+    title: "AI and workflow automation",
     summary:
       "Practical automation and applied machine learning—grounded portfolio assistants, automated content synchronization, and GRU time-series forecasting.",
     stack: ["AI Agents", "REST APIs", "GRU / ML", "Automation"],
@@ -53,7 +48,6 @@ export type Project = {
   tech: string[];
   image?: string;
   url?: string;
-  tone: string;
   detail: string;
   role: string;
   highlights: string[];
@@ -71,7 +65,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Firebase"],
     image: "/images/chainew.webp",
     url: "https://chainew.vercel.app",
-    tone: "blue",
     role: "Full-Stack Developer · Collaboration with Neuraspheres",
     highlights: [
       "Structured editorial taxonomy across Technology, Finance, World, and Public Affairs with live RSS feed support.",
@@ -90,7 +83,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Multilingual"],
     image: "/images/tjahyadi.webp",
     url: "https://tjahyadi-consulting.vercel.app",
-    tone: "olive",
     role: "Freelance Web Engineer",
     highlights: [
       "Full trilingual experience supporting Indonesian, English, and Mandarin for domestic and international clients.",
@@ -109,7 +101,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Firebase", "Cloudinary"],
     image: "/images/kki.webp",
     url: "https://kkisantoagustinus.vercel.app",
-    tone: "sand",
     role: "Designer, Developer & Maintainer",
     highlights: [
       "Dedicated reading experience for daily devotional reflections, prayer guides, and parish schedules.",
@@ -128,7 +119,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "Local storage"],
     image: "/images/bilbil.webp",
     url: "https://bilbilapp.vercel.app",
-    tone: "blue",
     role: "Creator & Frontend Engineer",
     highlights: [
       "Three-step receipt workflow: record people and items, distribute discounts and service charges, then generate final shares.",
@@ -147,7 +137,6 @@ export const projects: Project[] = [
     tech: ["React", "Firebase", "Tailwind CSS"],
     image: "/images/mentoring2024.webp",
     url: "https://mentoring2024.vercel.app",
-    tone: "blue",
     role: "Web Development Coordinator",
     highlights: [
       "Coordinated engineering planning, architecture, and delivery from initial scope through campus-wide launch.",
@@ -164,7 +153,6 @@ export const projects: Project[] = [
     detail:
       "A bilingual Indonesian and English website for a handmade jewelry brand. Features a category-based product catalog, cultural storytelling, and a downloadable wholesale catalog for export inquiries.",
     tech: ["Next.js", "Cloudinary"],
-    tone: "sand",
     role: "Freelance Web Engineer",
     highlights: [
       "Bilingual Indonesian and English presentation built to serve both local buyers and international export partners.",
@@ -181,7 +169,6 @@ export const projects: Project[] = [
     detail:
       "Built a full-stack healthcare access and donation prototype at Garuda Hacks 5.0. Collaborated with a four-member team to deliver within 48 hours, integrating Midtrans for donations.",
     tech: ["Next.js", "Midtrans"],
-    tone: "olive",
     role: "Full-Stack Developer · Garuda Hacks 5.0",
     highlights: [
       "Shipped a working full-stack healthcare access and community donation prototype within a 48-hour hackathon sprint.",

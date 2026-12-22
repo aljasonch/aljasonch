@@ -419,7 +419,7 @@ export function Admin() {
               {preview ? (
                 <section className="admin-preview" aria-label="Article preview">
                   <h2>{draft.title || "Untitled article"}</h2>
-                  <p className="journal-lede">{draft.excerpt}</p>
+                  <p className="lede">{draft.excerpt}</p>
                   <Markdown>
                     {draft.content ||
                       "*Your article preview will appear here.*"}

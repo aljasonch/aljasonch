@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/content";
-import CopyEmail from "@/components/copy-email";
-import LiveClock from "@/components/live-clock";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Get in touch",
   description:
     "Get in touch with Alfonsus Jason Christian by email, GitHub, LinkedIn, or Instagram.",
   alternates: { canonical: "/contact" },
@@ -12,58 +10,57 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="container">
-      <header className="page-heading">
-        <p className="eyebrow">Good things start with a conversation</p>
-        <h1>
-          What do you
-          <br />
-          have in <em>mind?</em>
-        </h1>
-        <p className="page-lede">
-          A product to build, a business workflow to simplify, or just something
-          worth exchanging notes on—feel free to write directly.
-        </p>
-      </header>
-
-      <CopyEmail />
-
-      <div className="contact-details">
-        <div>
-          <p className="eyebrow">Elsewhere</p>
-          <div className="contact-links">
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <span>LinkedIn</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href={profile.instagram} target="_blank" rel="noreferrer">
-              <span>Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+    <div className="backdrop">
+      <div className="wrap contact">
+        <header>
+          <h1>
+            What do you
+            <br />
+            have in mind?
+          </h1>
+          <p className="lede">
+            Good things start with a conversation. A product to build, a
+            workflow to improve, or just something interesting to talk about.
+            I’d like to hear it.
+          </p>
+        </header>
+        <a className="contact-email" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
+        <div className="contact-details">
+          <div>
+            <h2>Find me elsewhere</h2>
+            <ul>
+              <li>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={profile.instagram} target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+              </li>
+            </ul>
           </div>
-        </div>
-
-        <div>
-          <p className="eyebrow">Location &amp; Local Time</p>
-          <p style={{ fontWeight: 600, marginBottom: "0.35rem" }}>
-            {profile.location}
-          </p>
-          <p className="muted mono" style={{ fontSize: "0.82rem" }}>
-            Western Indonesia Time · <LiveClock />
-          </p>
-        </div>
-
-        <div>
-          <p className="eyebrow">Good topics to write about</p>
-          <ul className="contact-topics">
-            <li>Full-stack web products (Next.js, React, TypeScript)</li>
-            <li>Business systems, Odoo ERP, and PostgreSQL workflows</li>
-            <li>Practical AI integrations &amp; community collaborations</li>
-          </ul>
+          <div>
+            <h2>Based in</h2>
+            <p>{profile.location}</p>
+            <p>Western Indonesia Time, UTC+7</p>
+          </div>
+          <div className="topics">
+            <h2>Good topics to write about</h2>
+            <ul>
+              <li>Full-stack web products (Next.js, React, TypeScript)</li>
+              <li>Business systems, Odoo ERP, and PostgreSQL workflows</li>
+              <li>Practical AI integrations and community collaborations</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

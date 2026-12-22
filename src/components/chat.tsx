@@ -8,13 +8,11 @@ import { chatEnterAction } from "../lib/chat-keyboard";
 import "./chat.css";
 
 type Message = { role: "user" | "assistant"; text: string };
-
-const STARTER_PROMPTS = [
+const starters = [
   "What does Jason currently work on?",
   "Tell me about Chainew and Tjahyadi Consulting.",
   "Summarize his tech stack and education.",
 ];
-
 export default function Chat() {
   const dialog = useRef<HTMLDialogElement>(null);
   const inputField = useRef<HTMLTextAreaElement>(null);
@@ -23,30 +21,18 @@ export default function Chat() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      text: "Hi, I’m Jason’s portfolio assistant. Ask about his engineering roles, projects, tech stack, or education.",
+      text: "Hi, I’m Jason’s portfolio assistant. Ask me about his work, projects, or background.",
     },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy, error]);
-
   useEffect(() => () => controller.current?.abort(), []);
-
-  useEffect(() => {
-    const onOpen = () => {
-      if (!dialog.current?.open) dialog.current?.showModal();
-      requestAnimationFrame(() => inputField.current?.focus());
-    };
-    window.addEventListener("open-portfolio-chat", onOpen);
-    return () => window.removeEventListener("open-portfolio-chat", onOpen);
-  }, []);
-
-  async function sendQuestion(raw: string) {
-    const message = raw.trim();
+  async function send(text: string) {
+    const message = text.trim();
     if (!message || busy) return;
     setBusy(true);
     setError("");
@@ -96,45 +82,42 @@ export default function Chat() {
       });
     }
   }
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await sendQuestion(input);
+    void send(input);
   }
-
-  const showSuggestions = messages.length === 1 && !busy;
-
   return (
-    <dialog
-      ref={dialog}
-      id="portfolio-chat"
-      className="chat-dialog"
-      aria-labelledby="chat-title"
-      aria-describedby="chat-description"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}
-    >
-        <header className="chat-header">
-          <div>
-            <p className="chat-eyebrow">Portfolio Assistant</p>
-            <h2 id="chat-title">Ask about Jason.</h2>
-          </div>
+    <>
+      <button
+        type="button"
+        className="chat-launch"
+        onClick={() => dialog.current?.showModal()}
+        aria-haspopup="dialog"
+        aria-controls="portfolio-chat"
+      >
+        Ask about Jason
+      </button>
+      <dialog
+        ref={dialog}
+        id="portfolio-chat"
+        className="chat-dialog"
+        aria-labelledby="chat-title"
+        aria-describedby="chat-description"
+      >
+        <header className="backdrop chat-header">
+          <h2 id="chat-title">Ask about Jason.</h2>
           <button
             type="button"
-            className="chat-close"
-            aria-label="Close assistant"
+            className="text-button"
             onClick={() => dialog.current?.close()}
           >
-            ×
+            Close<span className="sr-only"> assistant</span>
           </button>
         </header>
-
         <p id="chat-description" className="chat-description">
-          Grounded strictly in this portfolio. For direct inquiries,{" "}
+          AI answers based on this portfolio. For a conversation,{" "}
           <a href="/contact">contact Jason</a>.
         </p>
-
         <div
           ref={log}
           className="chat-log"
@@ -146,10 +129,10 @@ export default function Chat() {
         >
           {messages.map((message, index) => (
             <div
-              className={`chat-message chat-message-${message.role}`}
+              className={`chat-message chat-${message.role}`}
               key={index}
             >
-              <span className="chat-speaker">
+              <span className="sr-only">
                 {message.role === "user" ? "You" : "Assistant"}
               </span>
               {message.role === "user" ? (
@@ -188,39 +171,35 @@ export default function Chat() {
               )}
             </div>
           ))}
-
-          {showSuggestions && (
-            <div className="chat-suggestions" aria-label="Suggested questions">
-              {STARTER_PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  className="chat-suggestion"
-                  onClick={() => void sendQuestion(prompt)}
-                >
-                  {prompt}
-                </button>
+          {messages.length === 1 && (
+            <ul className="chat-starters" aria-label="Suggested questions">
+              {starters.map((question) => (
+                <li key={question}>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => void send(question)}
+                  >
+                    {question}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-
           {busy && (
             <p className="chat-pending" role="status">
               Thinking…
             </p>
           )}
         </div>
-
         {error && (
           <p className="chat-error" role="alert">
             {error}
           </p>
         )}
-
         <form className="chat-form" onSubmit={submit}>
           <label htmlFor="chat-input">
-            <span>Your question</span>
-            <span>{input.length}/500</span>
+            Your question <span>{input.length}/500</span>
           </label>
           <textarea
             id="chat-input"
@@ -257,22 +236,21 @@ export default function Chat() {
                 }
               }
             }}
-            placeholder="Ask about projects, Odoo, Next.js, or background…"
+            placeholder="What has Jason worked on?"
             required
           />
-          <div className="chat-form-footer">
-            <p className="chat-keyboard-hint">
-              Enter to send · Ctrl+Enter for new line
-            </p>
-            <button
-              className="chat-send"
-              type="submit"
-              disabled={busy || !input.trim()}
-            >
-              {busy ? "Answering…" : "Send ↗"}
-            </button>
-          </div>
-      </form>
-    </dialog>
+          <p className="chat-keyboard-hint">
+            Enter to send, Ctrl + Enter for a new line
+          </p>
+          <button
+            className="button"
+            type="submit"
+            disabled={busy || !input.trim()}
+          >
+            {busy ? "Waiting for answer…" : "Send question"}
+          </button>
+        </form>
+      </dialog>
+    </>
   );
 }

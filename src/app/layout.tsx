@@ -1,38 +1,26 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk, Syne } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Chat from "@/components/chat";
 import { profile } from "@/lib/content";
 
-const syne = Syne({
+// Flex is the Google Sans cut with a width axis, which .tight and .wide rely on.
+const googleSans = Google_Sans_Flex({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
+  axes: ["wdth"],
+  fallback: ["system-ui", "sans-serif"],
+  // Next has no metrics for this family, so it cannot size-match a fallback.
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.website),
-  alternates: { canonical: "/" },
   title: {
-    default: "Alfonsus Jason Christian — Software Engineer",
-    template: "%s — Jason Christian",
+    default: "Alfonsus Jason Christian | Software Engineer",
+    template: "%s | Jason Christian",
   },
   description:
     "Software engineer in Tangerang building full-stack applications and practical business systems with Next.js, React, Python, PostgreSQL, and Odoo.",
@@ -40,15 +28,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Jason Christian",
-    title: "Alfonsus Jason Christian — Software Engineer",
+    title: "Alfonsus Jason Christian | Software Engineer",
     description:
-      "Full-stack applications, enterprise ERP systems, and practical AI workflows by Alfonsus Jason Christian.",
+      "From complex to useful. Explore my work, experience, and approach to building software.",
     images: ["/aljasonch.png"],
   },
   icons: { icon: "/favicon.ico", apple: "/aljasonch.png" },
 };
 
-const themeScript = `try{var s=localStorage.getItem("theme");document.documentElement.dataset.theme=s==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+// Without a saved choice, CSS color-scheme follows the system on its own.
+const themeScript = `try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}catch(e){}`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -70,10 +59,7 @@ const structuredData = {
       url: profile.website,
       email: `mailto:${profile.email}`,
       sameAs: [profile.github, profile.linkedin, profile.instagram],
-      worksFor: {
-        "@type": "Organization",
-        name: "PT Solusi Kode Indonesia",
-      },
+      worksFor: { "@type": "Organization", name: "PT Solusi Kode Indonesia" },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Universitas Multimedia Nusantara",
@@ -91,11 +77,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={googleSans.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script

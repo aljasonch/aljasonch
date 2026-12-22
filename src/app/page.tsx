@@ -1,181 +1,125 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  certifications,
-  community,
-  education,
-  experience,
-  profile,
-  projects,
-} from "@/lib/content";
-import HeroCanvas from "@/components/hero-canvas";
-import RoleSwitcher from "@/components/role-switcher";
-import WorkDeck from "@/components/work-deck";
-import SystemsExplorer from "@/components/systems-explorer";
-import DevConsole from "@/components/dev-console";
-import Magnetic from "@/components/magnetic";
+import { capabilities, experience, profile, projects } from "@/lib/content";
+import Entries from "@/components/entries";
+import ProjectCard from "@/components/project-card";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
-      <section className="kinetic-hero" aria-labelledby="hero-heading">
-        <HeroCanvas />
-
-        <div className="kinetic-hero-inner container">
-          <div className="hero-top-tag mono">
-            <span>PORTFOLIO / VOL. 2026</span>
-            <span>MOVE CURSOR TO DISTURB FIELD</span>
-          </div>
-
-          <h1 id="hero-heading" className="sculptural-h1">
-            <span className="sh1-row sh1-row-1">
-              <span>JASON</span>
-              <span className="sh1-note mono">
-                SOFTWARE ENGINEER
-                <br />
-                FULL-STACK &amp; ERP
-              </span>
-            </span>
-
-            <span className="sh1-row sh1-row-2">
-              <span className="inline-portrait" aria-hidden="true">
-                <Image
-                  src="/images/aljasonch.png"
-                  alt=""
-                  width={1024}
-                  height={1365}
-                  priority
-                  sizes="150px"
-                />
-              </span>
-              <span>CHRISTIAN</span>
-            </span>
-
-            <span className="sh1-row sh1-row-3">
-              <span>BUILDS</span>
-              <RoleSwitcher />
-            </span>
+      <section className="backdrop hero">
+        <div className="wrap">
+          <h1>
+            <span className="tight">From complex</span>{" "}
+            <span className="wide">to useful.</span>
           </h1>
-
-          <div className="hero-spec-strip">
-            <div className="hero-spec-cell">
-              <span className="mono accent">01 / NOW</span>
-              <strong>PT Solusi Kode Indonesia</strong>
-              <p>Online psychological test proctoring for FIFGROUP.</p>
-            </div>
-            <div className="hero-spec-cell">
-              <span className="mono accent">02 / PREV</span>
-              <strong>Kompas Gramedia</strong>
-              <p>Odoo ERP (Python / XML), PostgreSQL &amp; Azure CI/CD.</p>
-            </div>
-            <div className="hero-spec-cell">
-              <span className="mono accent">03 / DEGREE</span>
-              <strong>UMN Informatics · 3.74</strong>
-              <p>IDX30 stock prediction with GRU neural networks.</p>
-            </div>
-            <div className="hero-spec-cta">
-              <Magnetic strength={0.2}>
-                <a href="#work-deck" className="button accent-fill">
-                  Explore {String(projects.length).padStart(2, "0")} works{" "}
-                  <span aria-hidden="true">↓</span>
-                </a>
-              </Magnetic>
-              <Link href="/contact" className="button secondary">
-                Contact <span aria-hidden="true">↗</span>
+          <div className="hero-intro">
+            <p className="lede">
+              Full-stack applications. Business systems. Thoughtful digital
+              experiences.
+            </p>
+            <div className="actions">
+              <Link className="button" href="/portfolio">
+                Selected work
+              </Link>
+              <Link className="button secondary" href="/contact">
+                Get in touch
               </Link>
             </div>
           </div>
+          <div className="hero-caption">
+            <p>
+              <strong>{profile.name}</strong>
+            </p>
+            <p>{profile.role}</p>
+            <p>Currently at PT Solusi Kode Indonesia</p>
+            <p>{profile.location}</p>
+          </div>
+          <Image
+            className="hero-portrait"
+            src="/images/jason-cutout.webp"
+            alt="Alfonsus Jason Christian in a dark suit and tie"
+            width={1024}
+            height={1365}
+            priority
+            sizes="(max-width: 999px) 560px, 60vw"
+          />
         </div>
       </section>
-
-      <section
-        id="work-deck"
-        className="deck-section"
-        aria-labelledby="deck-heading"
-      >
-        <div className="container deck-header">
-          <div>
-            <p className="eyebrow">01 / FILMSTRIP ARCHIVE</p>
-            <h2 id="deck-heading">SELECTED WORK</h2>
-          </div>
-          <Link href="/portfolio" className="text-link mono">
-            FILTER ALL ({String(projects.length).padStart(2, "0")}) →
-          </Link>
+      <div className="wrap">
+        <div className="tools">
+          <p>Built with a practical mindset.</p>
+          <ul aria-label="Core technologies">
+            <li>Next.js</li>
+            <li>React</li>
+            <li>Python</li>
+            <li>PostgreSQL</li>
+            <li>Odoo</li>
+          </ul>
         </div>
-
-        <WorkDeck />
-      </section>
-
-      <section
-        className="cockpit-section container"
-        aria-labelledby="cockpit-heading"
-      >
-        <div className="deck-header">
-          <div>
-            <p className="eyebrow">02 / ENGINEERING COCKPIT</p>
-            <h2 id="cockpit-heading">SYSTEMS &amp; SHELL</h2>
+        <section className="section" aria-labelledby="work-heading">
+          <div className="section-heading">
+            <h2 id="work-heading">Work that works.</h2>
+            <Link href="/portfolio">View all projects</Link>
           </div>
-          <Link href="/cv" className="text-link mono">
-            FULL DOSSIER &amp; CV ↗
-          </Link>
-        </div>
-
-        <div className="cockpit-stack">
-          <SystemsExplorer />
-          <DevConsole />
-        </div>
-      </section>
-
-      <section className="chalk-band" aria-labelledby="track-heading">
-        <div className="container">
-          <div className="deck-header">
-            <div>
-              <p className="eyebrow">03 / TRACK RECORD</p>
-              <h2 id="track-heading">EXPERIENCE &amp; CREDENTIALS</h2>
-            </div>
-            <a href={profile.cv} download className="button">
-              Download CV (PDF) ↓
-            </a>
-          </div>
-
-          <div className="chalk-grid">
-            {experience.map((job, idx) => (
-              <article className="chalk-card" key={job.company}>
-                <div className="chalk-card-top mono">
-                  <span>{job.current ? "CURRENT ROLE" : `ROLE 0${idx + 1}`}</span>
-                  <span>{job.dates}</span>
-                </div>
-                <h3>{job.company}</h3>
-                <p className="chalk-role">{job.role}</p>
-                <p className="chalk-desc">{job.description}</p>
-              </article>
+          <div className="project-grid">
+            {projects.slice(0, 3).map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
-
-            <article className="chalk-card">
-              <div className="chalk-card-top mono">
-                <span>LEADERSHIP</span>
-                <span>{community[0].dates}</span>
-              </div>
-              <h3>{community[0].company}</h3>
-              <p className="chalk-role">{community[0].role}</p>
-              <p className="chalk-desc">{community[0].description}</p>
-            </article>
-
-            <article className="chalk-card">
-              <div className="chalk-card-top mono">
-                <span>EDUCATION &amp; AI CERT</span>
-                <span>{education[0].dates}</span>
-              </div>
-              <h3>{education[0].school}</h3>
-              <p className="chalk-role">{education[0].qualification}</p>
-              <p className="chalk-desc">
-                {education[0].detail} {certifications[0].title}:{" "}
-                {certifications[0].detail}; {certifications[1].title}.
-              </p>
-            </article>
           </div>
-        </div>
-      </section>
+        </section>
+        <section className="section" aria-labelledby="capabilities-heading">
+          <div className="section-heading">
+            <h2 id="capabilities-heading">What I work on.</h2>
+          </div>
+          <div className="capabilities">
+            {capabilities.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p className="muted">{item.summary}</p>
+                <ul className="inline-list facts" aria-label="Technologies">
+                  {item.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="section split" aria-labelledby="experience-heading">
+          <div className="split-intro">
+            <h2 id="experience-heading">A background in building.</h2>
+            <p className="muted">
+              From enterprise workflows to products people use every day.
+            </p>
+            <Link href="/cv">The full story</Link>
+          </div>
+          <Entries
+            items={experience.map((job) => ({
+              title: job.role,
+              org: job.company,
+              dates: job.dates,
+              detail: job.description,
+            }))}
+          />
+        </section>
+        <section className="section split about-note">
+          <h2>A little about me</h2>
+          <div>
+            <p className="statement">
+              <span>
+                I like turning complicated problems into software that makes
+                sense. Thoughtful interfaces on the outside. Reliable systems
+                underneath.
+              </span>
+            </p>
+            <Link href="/cv">Meet Jason</Link>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

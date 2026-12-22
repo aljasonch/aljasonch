@@ -10,18 +10,19 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="container">
-      <header className="page-heading">
-        <p className="eyebrow">Notes from the work</p>
-        <h1>
-          The <em>journal.</em>
-        </h1>
-        <p className="page-lede">
-          Ideas, experiments, and practical lessons from building software for
-          the web and real operations.
-        </p>
+    <>
+      <header className="backdrop page-head">
+        <div className="wrap">
+          <h1>The journal.</h1>
+          <p className="lede">
+            Notes from the work: ideas, experiments, and lessons from building
+            things for the web.
+          </p>
+        </div>
       </header>
-      <Journal />
-    </div>
+      <div className="wrap page-body">
+        <Journal />
+      </div>
+    </>
   );
 }
