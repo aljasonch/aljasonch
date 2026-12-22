@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Jason Christian",
   },
   description:
-    "Software engineer in Tangerang building full-stack applications and practical business systems with Next.js, React, Python, and Odoo.",
+    "Software engineer in Tangerang building full-stack applications and practical business systems with Next.js, React, Python, PostgreSQL, and Odoo.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -39,6 +39,40 @@ export const metadata: Metadata = {
 // Without a saved choice, CSS color-scheme follows the system on its own.
 const themeScript = `try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s}catch(e){}`;
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${profile.website}/#website`,
+      url: profile.website,
+      name: profile.name,
+      description:
+        "Portfolio of Alfonsus Jason Christian, Software Engineer in Tangerang, Indonesia.",
+    },
+    {
+      "@type": "Person",
+      "@id": `${profile.website}/#person`,
+      name: profile.name,
+      alternateName: "Jason Christian",
+      jobTitle: profile.role,
+      url: profile.website,
+      email: `mailto:${profile.email}`,
+      sameAs: [profile.github, profile.linkedin, profile.instagram],
+      worksFor: { "@type": "Organization", name: "PT Solusi Kode Indonesia" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Universitas Multimedia Nusantara",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tangerang",
+        addressCountry: "ID",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -46,6 +80,10 @@ export default function RootLayout({
     <html lang="en" className={googleSans.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body>
         <a className="skip-link" href="#main">

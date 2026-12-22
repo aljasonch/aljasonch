@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "About & CV",
   description:
     "Experience, education, and skills of Alfonsus Jason Christian, Software Engineer.",
+  alternates: { canonical: "/cv" },
 };
 
 const fromJob = (job: (typeof community)[number]) => ({

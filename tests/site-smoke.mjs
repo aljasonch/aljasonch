@@ -6,6 +6,7 @@ const base = process.env.PREVIEW_URL || "http://127.0.0.1:3100";
 for (const path of [
   "/",
   "/portfolio",
+  "/portfolio/chainew",
   "/cv",
   "/contact",
   "/blog",
@@ -24,6 +25,7 @@ assert.equal(
   "/portfolio",
 );
 assert.equal((await fetch(base + "/not-a-page")).status, 404);
+assert.equal((await fetch(base + "/portfolio/not-a-project")).status, 404);
 for (const path of [
   "/alfonsus-jason-christian-cv.pdf",
   "/CV_Alfonsus%20Jason%20Christian.pdf",

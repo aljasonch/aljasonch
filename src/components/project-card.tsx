@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@/lib/content";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const page = `/portfolio/${project.slug}`;
   const visual = project.image ? (
     <div className="project-mount">
       <Image
@@ -21,22 +23,14 @@ export default function ProjectCard({ project }: { project: Project }) {
       className="project"
       style={{ "--name": `project-${project.slug}` } as CSSProperties}
     >
-      {project.url ? (
-        // Same destination as the text link below, so keep one tab stop.
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noreferrer"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          {visual}
-        </a>
-      ) : (
-        visual
-      )}
+      {/* Same destination as the title, so keep one tab stop. */}
+      <Link href={page} tabIndex={-1} aria-hidden="true">
+        {visual}
+      </Link>
       <div className="project-copy">
-        <h3>{project.title}</h3>
+        <h3>
+          <Link href={page}>{project.title}</Link>
+        </h3>
         {project.image && (
           <p className="project-deck">{project.description}</p>
         )}

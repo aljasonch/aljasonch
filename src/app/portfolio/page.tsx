@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Selected work",
   description:
     "Full-stack applications, freelance websites, and community projects by Jason Christian.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function Portfolio() {

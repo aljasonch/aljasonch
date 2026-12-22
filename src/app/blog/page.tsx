@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Journal } from "../../components/journal";
 
-export const metadata: Metadata = { title: "Journal" };
+export const metadata: Metadata = {
+  title: "Journal",
+  description:
+    "Notes, engineering reflections, and experiments by Alfonsus Jason Christian.",
+  alternates: { canonical: "/blog" },
+};
 
 export default function BlogPage() {
   return (

@@ -81,6 +81,13 @@
   max-width: 100%;
   overflow-x: auto;
 }
+.chat-starters {
+  display: grid;
+  gap: 4px;
+}
+.chat-starters button {
+  text-align: left;
+}
 .chat-pending {
   color: var(--muted);
 }

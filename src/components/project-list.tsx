@@ -46,7 +46,7 @@ export default function ProjectList() {
         </label>
       </div>
       <p className="sr-only" role="status">
-        {filtered.length} projects found
+        {filtered.length} {filtered.length === 1 ? "project" : "projects"} found
       </p>
       <div className="project-grid">
         {filtered.map((project) => (

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { experience, profile, projects } from "@/lib/content";
+import { capabilities, experience, profile, projects } from "@/lib/content";
 import Entries from "@/components/entries";
 import ProjectCard from "@/components/project-card";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -65,6 +68,24 @@ export default function Home() {
           <div className="project-grid">
             {projects.slice(0, 3).map((project) => (
               <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+        <section className="section" aria-labelledby="capabilities-heading">
+          <div className="section-heading">
+            <h2 id="capabilities-heading">What I work on.</h2>
+          </div>
+          <div className="capabilities">
+            {capabilities.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p className="muted">{item.summary}</p>
+                <ul className="inline-list facts" aria-label="Technologies">
+                  {item.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </section>

@@ -8,6 +8,11 @@ import { chatEnterAction } from "../lib/chat-keyboard";
 import "./chat.css";
 
 type Message = { role: "user" | "assistant"; text: string };
+const starters = [
+  "What does Jason currently work on?",
+  "Tell me about Chainew and Tjahyadi Consulting.",
+  "Summarize his tech stack and education.",
+];
 export default function Chat() {
   const dialog = useRef<HTMLDialogElement>(null);
   const inputField = useRef<HTMLTextAreaElement>(null);
@@ -26,9 +31,8 @@ export default function Chat() {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy, error]);
   useEffect(() => () => controller.current?.abort(), []);
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = input.trim();
+  async function send(text: string) {
+    const message = text.trim();
     if (!message || busy) return;
     setBusy(true);
     setError("");
@@ -77,6 +81,10 @@ export default function Chat() {
         if (dialog.current?.open) inputField.current?.focus();
       });
     }
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void send(input);
   }
   return (
     <>
@@ -163,6 +171,21 @@ export default function Chat() {
               )}
             </div>
           ))}
+          {messages.length === 1 && (
+            <ul className="chat-starters" aria-label="Suggested questions">
+              {starters.map((question) => (
+                <li key={question}>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => void send(question)}
+                  >
+                    {question}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {busy && (
             <p className="chat-pending" role="status">
               Thinking…

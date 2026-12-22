@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Get in touch" };
+export const metadata: Metadata = {
+  title: "Get in touch",
+  description:
+    "Get in touch with Alfonsus Jason Christian by email, GitHub, LinkedIn, or Instagram.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function Contact() {
   return (
@@ -47,6 +52,14 @@ export default function Contact() {
             <h2>Based in</h2>
             <p>{profile.location}</p>
             <p>Western Indonesia Time, UTC+7</p>
+          </div>
+          <div className="topics">
+            <h2>Good topics to write about</h2>
+            <ul>
+              <li>Full-stack web products (Next.js, React, TypeScript)</li>
+              <li>Business systems, Odoo ERP, and PostgreSQL workflows</li>
+              <li>Practical AI integrations and community collaborations</li>
+            </ul>
           </div>
         </div>
       </div>
